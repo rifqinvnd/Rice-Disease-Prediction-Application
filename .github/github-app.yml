@@ -1,0 +1,22 @@
+instructions: |
+  This repository contains an Android/Kotlin app for rice disease detection.
+  Prioritize clear, maintainable Kotlin code, keep Android project structure consistent,
+  and prefer project-local changes in "Android App/AppPadi".
+  Validate changes with the Gradle wrapper in that module when possible and avoid
+  adding unnecessary dependencies or broad refactors.
+
+scripts:
+  - name: Setup Android project
+    command: cd "Android App/AppPadi" && ./gradlew testDebugUnitTest
+    triggers:
+      - session.create
+  - name: Build debug APK
+    command: cd "Android App/AppPadi" && ./gradlew assembleDebug
+  - name: Clean Gradle cache
+    command: cd "Android App/AppPadi" && ./gradlew clean
+    triggers:
+      - session.archive
+
+automation:
+  auto_issue_session: true
+  remote_control: false
